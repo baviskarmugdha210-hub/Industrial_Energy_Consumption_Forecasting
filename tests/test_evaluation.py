@@ -93,3 +93,21 @@ def test_rejects_missing_values():
             horizon=1,
         )
 
+def test_calculates_wape():
+    result = calculate_metrics([10, 20, 30], [12, 18, 33])
+
+    assert result["WAPE"] == pytest.approx(7 / 60 * 100)
+
+
+def test_calculates_smape():
+    result = calculate_metrics([10, 20], [12, 18])
+
+    assert result["sMAPE"] == pytest.approx(
+        np.mean([4 / 22, 4 / 38]) * 100
+    )
+
+
+def test_wape_is_nan_when_actual_total_is_zero():
+    result = calculate_metrics([0, 0], [1, 2])
+
+    assert np.isnan(result["WAPE"])

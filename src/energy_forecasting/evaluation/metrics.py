@@ -2,7 +2,7 @@
 
 
 def calculate_metrics(actual, predicted):
-    """Calculate MAE, RMSE and MAPE for forecast results."""
+    """Calculate MAE, RMSE, MAPE, WAPE and sMAPE."""
 
     actual = np.asarray(actual, dtype=float)
     predicted = np.asarray(predicted, dtype=float)
@@ -17,21 +17,46 @@ def calculate_metrics(actual, predicted):
         raise ValueError("Actual and predicted values must be finite.")
 
     errors = actual - predicted
+    absolute_errors = np.abs(errors)
 
-    mae = np.mean(np.abs(errors))
+    mae = np.mean(absolute_errors)
     rmse = np.sqrt(np.mean(errors**2))
 
     nonzero_actual = actual != 0
 
-    if nonzero_actual.any():
-        mape = np.mean(
-            np.abs(errors[nonzero_actual] / actual[nonzero_actual])
+    mape = (
+        np.mean(
+            absolute_errors[nonzero_actual]
+            / np.abs(actual[nonzero_actual])
         ) * 100
-    else:
-        mape = np.nan
+        if nonzero_actual.any()
+        else np.nan
+    )
+
+    total_actual = np.sum(np.abs(actual))
+
+    wape = (
+        np.sum(absolute_errors) / total_actual * 100
+        if total_actual != 0
+        else np.nan
+    )
+
+    smape_denominator = np.abs(actual) + np.abs(predicted)
+    valid_smape = smape_denominator != 0
+
+    smape = (
+        np.mean(
+            2 * absolute_errors[valid_smape]
+            / smape_denominator[valid_smape]
+        ) * 100
+        if valid_smape.any()
+        else np.nan
+    )
 
     return {
         "MAE": float(mae),
         "RMSE": float(rmse),
         "MAPE": float(mape),
+        "WAPE": float(wape),
+        "sMAPE": float(smape),
     }
