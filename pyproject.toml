@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-energy-forecasting"
+version = "0.1.0"
+description = "Industrial electricity consumption forecasting and energy analytics"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "pyarrow>=17"
+]
+
+[project.optional-dependencies]
+forecasting = [
+    "statsmodels>=0.14",
+    "lightgbm>=4.5"
+]
+spark = [
+    "pyspark>=3.5"
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "build"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
