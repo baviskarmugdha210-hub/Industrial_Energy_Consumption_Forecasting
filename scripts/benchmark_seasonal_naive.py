@@ -16,7 +16,7 @@ OUTPUT_DIR = PROJECT_ROOT / "reports"
 
 INITIAL_TRAIN_SIZE = 720
 FORECAST_HORIZON = 24
-STEP_SIZE = 24
+STEP_SIZE = 168
 SEASONAL_PERIOD = 24
 
 
@@ -174,3 +174,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
